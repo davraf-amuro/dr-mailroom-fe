@@ -70,11 +70,13 @@ describe('store stats', () => {
     expect(lastTableQuery()).toMatchObject({
       mailboxId: 1,
       year: undefined,
-      sortBy: 'MailCount',
+      sortBy: 'LastReceivedAt',
       sortDir: 'Desc',
       page: 1,
     })
-    expect(overview()).toHaveBeenCalledWith(expect.objectContaining({ pageSize: 20 }))
+    expect(overview()).toHaveBeenCalledWith(
+      expect.objectContaining({ pageSize: 20, sortBy: 'MailCount', sortDir: 'Desc' }),
+    )
     expect(service.listYearStats).toHaveBeenCalledWith(1)
     expect(store.pages).toBe(3)
   })
@@ -140,7 +142,7 @@ describe('store stats', () => {
       mailboxId: 2,
       year: undefined,
       search: '',
-      sortBy: 'MailCount',
+      sortBy: 'LastReceivedAt',
       sortDir: 'Desc',
       page: 1,
     })
