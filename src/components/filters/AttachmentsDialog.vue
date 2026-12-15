@@ -8,6 +8,7 @@ import {
 } from '@/composables/filters/useMessageAttachments'
 import type { MessageSummaryDto } from '@/services/filtersService'
 import type { AttachmentDto } from '@/services/messagesService'
+import { clerkAttachmentStatus } from '@/composables/filters/filterPresentation'
 import { formatDateTime } from '@/utils/formatDate'
 import { formatCount } from '@/utils/formatNumber'
 
@@ -47,6 +48,12 @@ function formatSize(bytes: number | string): string {
         <p class="text-sm text-ink-muted tabular">
           {{ formatSize(item.sizeBytes) }} ·
           <time :datetime="item.savedAtUtc">{{ formatDateTime(item.savedAtUtc) }}</time>
+        </p>
+        <p
+          v-if="clerkAttachmentStatus(item, formatDateTime)"
+          class="text-sm text-ink-muted tabular"
+        >
+          {{ clerkAttachmentStatus(item, formatDateTime) }}
         </p>
       </li>
     </ul>

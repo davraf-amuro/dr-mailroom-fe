@@ -32,6 +32,7 @@ const errorKeyOf: Record<keyof FilterFormState, string> = {
   createAlert: FilterField.processes,
   archiveContent: FilterField.processes,
   attachmentSubfolder: FilterField.attachmentSubfolder,
+  clerkJob: FilterField.clerkJob,
   isEnabled: FilterField.isEnabled,
 }
 

@@ -695,7 +695,10 @@ export interface components {
             /** Format: date-time */
             receivedAtUtc: string;
         };
-        /** @description Allegato salvato su disco; RelativePath è relativo alla cartella radice configurata. */
+        /**
+         * @description Allegato salvato su disco; RelativePath è relativo alla cartella radice configurata.
+         *     ClerkJob null = nessun job di dr-clerk; ClerkNotifiedAtUtc null con ClerkJob valorizzato = richiesta in attesa.
+         */
         AttachmentDto: {
             /** Format: int64 */
             id: number | string;
@@ -707,7 +710,12 @@ export interface components {
             sha256: string;
             /** Format: date-time */
             savedAtUtc: string;
+            clerkJob: null | components["schemas"]["ClerkJob"];
+            /** Format: date-time */
+            clerkNotifiedAtUtc: null | string;
         };
+        /** @enum {unknown} */
+        ClerkJob: "BustePaga" | "Cu" | "Bollette" | "Fatture" | null;
         /** @description URL della pagina di consenso Google verso cui il frontend porta il browser. */
         ConnectUrlDto: {
             authorizationUrl: string;
@@ -732,6 +740,7 @@ export interface components {
             attachmentSubfolder: null | string;
             isEnabled: boolean;
             processes: components["schemas"]["ProcessType"][];
+            clerkJob: null | components["schemas"]["ClerkJob"];
         };
         /** @description Riga della tabella delle mail di un filtro; IsArchived = contenuto salvato, scaricabile da GET /messages/{id}/content. */
         FilterMessageDto: {
@@ -786,6 +795,7 @@ export interface components {
             attachmentSubfolder: null | string;
             isEnabled: null | boolean;
             processes: null | string[];
+            clerkJob?: null | string;
         };
         /** @description Filtro in forma ridotta. */
         FilterSummaryDto: {

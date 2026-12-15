@@ -35,6 +35,7 @@ const filter: FilterDto = {
   subjectMatchType: 'Contains',
   subjectValue: 'codice',
   attachmentSubfolder: null,
+  clerkJob: null,
   isEnabled: true,
   processes: ['ContentArchive'],
 }
