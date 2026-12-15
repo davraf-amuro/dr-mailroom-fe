@@ -20,4 +20,17 @@ export default defineConfig({
     port: devServerPort,
     strictPort: true,
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // ECharts e il suo motore di rendering (ZRender) in due chunk distinti, scaricati solo dal grafico delle statistiche.
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-zrender', test: /node_modules[\\/]zrender/, priority: 20 },
+            { name: 'vendor-echarts', test: /node_modules[\\/]echarts/, priority: 10 },
+          ],
+        },
+      },
+    },
+  },
 })
