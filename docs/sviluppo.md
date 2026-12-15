@@ -43,7 +43,7 @@ Il frontend legge `config.json` all'avvio, prima di montare l'app. La stessa bui
 
 | Campo | Esempio | Significato |
 |---|---|---|
-| `apiBaseUrl` | `http://localhost:5180` | indirizzo dell'API, senza `/api/v1` |
+| `apiBaseUrl` | `http://localhost:5180` | indirizzo dell'API, senza `/api/v1`. Per il container dietro il proxy: `http://mailroom.spectre.local` (vedi [container.md](container.md#come-pubblicare-il-frontend)) |
 | `apiKey` | — | chiave API del backend, inviata nell'header `x-api-key` |
 
 - `public/config.json` è escluso da git: il repository è pubblico, la chiave non deve mai finirci.
@@ -98,4 +98,4 @@ Da eseguire prima di ogni push. Tutti devono terminare con exit code 0.
 
 ---
 
-*Revisione v1.0 — 2026-10-11 21:55 — claude-opus-5-5*
+*Revisione v1.1 — 2026-12-15 17:00 — claude-opus-5-5 — apiBaseUrl dietro il proxy. v1.0: 2026-10-11*

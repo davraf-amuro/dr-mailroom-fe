@@ -31,10 +31,10 @@ Il frontend è raggiungibile su `http://mailroom.spectre.local`, dietro il conta
 
 ### Prerequisiti
 
-- La rete Docker esterna `spectre-net` e il container `nginx-proxy`, con un blocco `server` per `mailroom.spectre.local` che punta a `http://dr-mailroom-fe:80`.
+- La rete Docker esterna `spectre-net` e il container `nginx-proxy`, con un blocco `server` per `mailroom.spectre.local`: `location /api/` punta a `http://dr-mailroom-api:8080` (il backend è agganciato anche a `spectre-net`), `location /` a `http://dr-mailroom-fe:80`.
 - La riga `127.0.0.1  mailroom.spectre.local` nel file hosts.
 - `Mailroom__Frontend__BaseUrl=http://mailroom.spectre.local` nel `.env` del backend: è l'origine che il CORS dell'API ammette. Senza, il browser blocca ogni chiamata.
-- `public/config.json` compilato (vedi [sviluppo.md](sviluppo.md#configurazione-runtime-publicconfigjson)), con `apiBaseUrl` raggiungibile **dal browser**, non dal container.
+- `public/config.json` compilato (vedi [sviluppo.md](sviluppo.md#configurazione-runtime-publicconfigjson)), con `apiBaseUrl` raggiungibile **dal browser**, non dal container: `http://mailroom.spectre.local`, così l'API passa dal proxy sulla stessa origine e funziona anche dagli altri dispositivi della rete. Con `http://localhost:5180` l'app funziona solo dal PC.
 
 ### Avvio
 
@@ -60,4 +60,4 @@ Una SPA non ha un server proprio: ogni chiamata all'API parte dal browser. Quind
 
 ---
 
-*Revisione v1.0 — 2026-10-11 21:58 — claude-opus-5-5*
+*Revisione v1.1 — 2026-12-15 17:00 — claude-opus-5-5 — API dietro nginx-proxy per gli altri dispositivi. v1.0: 2026-10-11*

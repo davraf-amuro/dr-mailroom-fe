@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
 import { RefreshCw } from '@lucide/vue'
 
 import SenderDetailDialog from '@/components/stats/SenderDetailDialog.vue'
 import SenderOverviewTable from '@/components/stats/SenderOverviewTable.vue'
 import StatsToolbar from '@/components/stats/StatsToolbar.vue'
-import TopSendersChart from '@/components/stats/TopSendersChart.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import BasePanel from '@/components/shared/BasePanel.vue'
 import EmptyState from '@/components/shared/EmptyState.vue'
@@ -17,6 +16,9 @@ import PaginationNav from '@/components/shared/PaginationNav.vue'
 import ProgressMeter from '@/components/shared/ProgressMeter.vue'
 import { useStatsView } from '@/composables/stats/useStatsView'
 import { formatCount } from '@/utils/formatNumber'
+
+// Il grafico porta con sé ECharts (oltre 500 kB): si scarica solo quando la vista Statistiche lo mostra.
+const TopSendersChart = defineAsyncComponent(() => import('@/components/stats/TopSendersChart.vue'))
 
 const route = useRoute()
 
