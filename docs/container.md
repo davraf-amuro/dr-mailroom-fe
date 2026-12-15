@@ -17,7 +17,7 @@ Regole di `nginx.conf`:
 
 | Percorso | Comportamento | Cache |
 |---|---|---|
-| `/assets/` | file con hash nel nome | `public, max-age=31536000, immutable` |
+| `/assets/` | file con hash nel nome (inclusi i chunk `vendor-echarts` e `vendor-zrender`, scaricati solo dalla vista Statistiche) | `public, max-age=31536000, immutable` |
 | `/config.json` | configurazione montata dal compose | `no-store`: sempre riletta |
 | ogni altra rotta | `try_files $uri $uri/ /index.html`, il router la risolve lato client | `no-store` |
 
@@ -60,4 +60,4 @@ Una SPA non ha un server proprio: ogni chiamata all'API parte dal browser. Quind
 
 ---
 
-*Revisione v1.1 — 2026-12-15 17:00 — claude-opus-5-5 — API dietro nginx-proxy per gli altri dispositivi. v1.0: 2026-10-11*
+*Revisione v1.2 — 2026-12-15 18:00 — claude-opus-5-5 — chunk ECharts in /assets/. v1.1: 2026-12-15; v1.0: 2026-10-11*

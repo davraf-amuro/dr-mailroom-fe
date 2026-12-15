@@ -8,7 +8,7 @@ Come avviare il frontend sul proprio PC, collegarlo all'API, rigenerare il clien
 
 | Strumento | Versione | Nota |
 |---|---|---|
-| Node.js | ≥ 22.12 (il container usa la 24) | richiesto da Vitest 5 |
+| Node.js | ^22.18 oppure ≥ 24.12 (campo `engines`; il container usa la 24) | richiesto da Vitest 5 |
 | npm | 11 | con l'npm 10.7 globale `npm install` fallisce (`Cannot read properties of null (reading 'edgesOut')`): usare `npx -y npm@11 install` |
 | Backend `dr-mailroom` | API su `http://localhost:5180` | serve per l'uso reale e per `gen:api`, non per i test |
 | Chromium di Playwright | — | solo per i test end-to-end: `npx playwright install chromium` |
@@ -98,4 +98,4 @@ Da eseguire prima di ogni push. Tutti devono terminare con exit code 0.
 
 ---
 
-*Revisione v1.1 — 2026-12-15 17:00 — claude-opus-5-5 — apiBaseUrl dietro il proxy. v1.0: 2026-10-11*
+*Revisione v1.2 — 2026-12-15 18:00 — claude-opus-5-5 — versione di Node allineata a `engines`. v1.1: 2026-12-15; v1.0: 2026-10-11*
