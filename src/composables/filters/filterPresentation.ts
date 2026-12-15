@@ -1,10 +1,12 @@
 import {
+  ClerkJobValue,
   ProcessTypeValue,
   SubjectMatchTypeValue,
+  type ClerkJob,
   type FilterDto,
   type ProcessType,
 } from '@/services/filtersService'
-import type { SubjectChoice } from './filterForm'
+import type { ClerkJobChoice, SubjectChoice } from './filterForm'
 
 export const subjectChoiceOptions: { value: SubjectChoice; label: string }[] = [
   { value: '', label: 'Nessuna condizione' },
@@ -76,4 +78,39 @@ export function filterSentence(filter: FilterDto, mailbox: string): string {
   if (hasProcess(filter, ProcessTypeValue.ContentArchive))
     actions.push('salva il contenuto della mail')
   return `${parts.join(' ')}: ${actions.join(' e ')}`
+}
+
+/** Etichette dei job di dr-clerk (unica fonte per form, card e dialogo allegati). */
+export const clerkJobLabels: Record<ClerkJob, string> = {
+  BustePaga: 'Buste paga',
+  Cu: 'CU',
+  Bollette: 'Bollette',
+  Fatture: 'Fatture',
+}
+
+export const clerkJobNoneLabel = 'Nessuno'
+
+export const clerkJobChoiceOptions: { value: ClerkJobChoice; label: string }[] = [
+  { value: '', label: clerkJobNoneLabel },
+  ...Object.values(ClerkJobValue).map((value) => ({ value, label: clerkJobLabels[value] })),
+]
+
+/** Info del filtro nella card: «dr-clerk: Buste paga»; null senza job. */
+export function clerkJobInfo(filter: Pick<FilterDto, 'clerkJob'>): string | null {
+  return filter.clerkJob === null ? null : `dr-clerk: ${clerkJobLabels[filter.clerkJob]}`
+}
+
+/**
+ * Stato della richiesta a dr-clerk per un allegato; null senza job.
+ * "Richiesto" = dr-clerk ha messo in coda il job, non che il documento sia stato elaborato.
+ */
+export function clerkAttachmentStatus(
+  attachment: { clerkJob: ClerkJob | null; clerkNotifiedAtUtc: string | null },
+  formatDate: (iso: string) => string,
+): string | null {
+  if (attachment.clerkJob === null) return null
+  const prefix = `dr-clerk ${clerkJobLabels[attachment.clerkJob]}`
+  return attachment.clerkNotifiedAtUtc === null
+    ? `${prefix}: in attesa`
+    : `${prefix}: richiesto il ${formatDate(attachment.clerkNotifiedAtUtc)}`
 }

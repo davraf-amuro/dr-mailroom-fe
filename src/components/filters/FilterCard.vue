@@ -10,6 +10,7 @@ import {
   Mails,
   Paperclip,
   Pencil,
+  ScanText,
   Trash2,
 } from '@lucide/vue'
 
@@ -17,6 +18,7 @@ import BaseBadge from '@/components/shared/BaseBadge.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import BasePanel from '@/components/shared/BasePanel.vue'
 import {
+  clerkJobInfo,
   filterSentence,
   hasProcess,
   subjectCondition,
@@ -41,6 +43,7 @@ const archives = computed(() => hasProcess(props.filter, ProcessTypeValue.Conten
 const actionCount = computed(
   () => [extracts.value, alerts.value, archives.value].filter(Boolean).length,
 )
+const clerkInfo = computed(() => clerkJobInfo(props.filter))
 const sentence = computed(() => filterSentence(props.filter, props.mailbox))
 </script>
 
@@ -99,6 +102,11 @@ const sentence = computed(() => filterSentence(props.filter, props.mailbox))
       <li v-if="archives">
         <BaseBadge label="Contenuto" tone="neutral">
           <template #icon><Archive :size="16" :stroke-width="1.75" aria-hidden="true" /></template>
+        </BaseBadge>
+      </li>
+      <li v-if="clerkInfo">
+        <BaseBadge :label="clerkInfo" tone="neutral">
+          <template #icon><ScanText :size="16" :stroke-width="1.75" aria-hidden="true" /></template>
         </BaseBadge>
       </li>
     </ul>

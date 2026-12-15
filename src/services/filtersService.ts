@@ -16,6 +16,16 @@ export type ProcessType = components['schemas']['ProcessType']
 export type FilterMessageDto = components['schemas']['FilterMessageDto']
 export type FilterMessagePageDto = components['schemas']['FilterMessagePageDto']
 
+export type ClerkJob = NonNullable<components['schemas']['ClerkJob']>
+
+/** Valori di ClerkJob (enum come stringa nell'API). */
+export const ClerkJobValue = {
+  BustePaga: 'BustePaga',
+  Cu: 'Cu',
+  Bollette: 'Bollette',
+  Fatture: 'Fatture',
+} as const satisfies Record<ClerkJob, ClerkJob>
+
 type NonNullSubjectMatchType = NonNullable<components['schemas']['SubjectMatchType']>
 
 /** Valori di SubjectMatchType (enum come stringa nell'API). */

@@ -21,6 +21,7 @@ const filter: FilterDto = {
   subjectMatchType: null,
   subjectValue: null,
   attachmentSubfolder: 'fatture',
+  clerkJob: null,
   isEnabled: true,
   processes: ['AttachmentExtraction', 'Alert'],
 }

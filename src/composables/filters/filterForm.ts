@@ -2,8 +2,10 @@ import type { LocationQuery } from 'vue-router'
 
 import type { FieldErrors } from '@/services/api/problem'
 import {
+  ClerkJobValue,
   ProcessTypeValue,
   SubjectMatchTypeValue,
+  type ClerkJob,
   type FilterDto,
   type FilterPreviewRequest,
   type FilterRequest,
@@ -29,6 +31,7 @@ export const FilterField = {
   subjectMatchType: 'subjectMatchType',
   subjectValue: 'subjectValue',
   attachmentSubfolder: 'attachmentSubfolder',
+  clerkJob: 'clerkJob',
   processes: 'processes',
   isEnabled: 'isEnabled',
 } as const
@@ -52,6 +55,23 @@ export const FilterErrorMessages = {
     'Usa un percorso relativo, senza «..», senza lettera di unità e senza caratteri non validi.',
 } as const
 
+/** Scelta del job dr-clerk: stringa vuota = nessun job. */
+export type ClerkJobChoice = '' | ClerkJob
+
+export const CLERK_JOB_NONE_CHOICE = ''
+
+const CLERK_JOB_VALUES: readonly string[] = Object.values(ClerkJobValue)
+
+function isClerkJob(value: string | null): value is ClerkJob {
+  return value !== null && CLERK_JOB_VALUES.includes(value)
+}
+
+/** Testi del campo job dr-clerk nel costruttore. */
+export const ClerkJobTexts = {
+  label: 'Dopo lo scarico avvia su dr-clerk',
+  hint: 'Quando il filtro salva allegati nuovi, dr-mailroom chiede a dr-clerk di avviare questo job.',
+} as const
+
 export type SubjectChoice = '' | keyof typeof SubjectMatchTypeValue
 
 /** Stato del costruttore: valori grezzi dei controlli. */
@@ -64,6 +84,8 @@ export interface FilterFormState {
   subjectValue: string
   extractAttachments: boolean
   attachmentSubfolder: string
+  /** Job di dr-clerk da avviare dopo lo scarico; solo con l'estrazione allegati. */
+  clerkJob: ClerkJobChoice
   createAlert: boolean
   /** Processo ContentArchive: salva il .eml della mail, scaricabile dalla tabella del filtro. */
   archiveContent: boolean
@@ -79,6 +101,7 @@ export function emptyFilterForm(): FilterFormState {
     subjectValue: '',
     extractAttachments: true,
     attachmentSubfolder: '',
+    clerkJob: CLERK_JOB_NONE_CHOICE,
     createAlert: false,
     archiveContent: false,
     isEnabled: true,
@@ -95,6 +118,7 @@ export function formFromFilter(filter: FilterDto): FilterFormState {
     subjectValue: filter.subjectValue ?? '',
     extractAttachments: processes.includes(ProcessTypeValue.AttachmentExtraction),
     attachmentSubfolder: filter.attachmentSubfolder ?? '',
+    clerkJob: filter.clerkJob ?? CLERK_JOB_NONE_CHOICE,
     createAlert: processes.includes(ProcessTypeValue.Alert),
     archiveContent: processes.includes(ProcessTypeValue.ContentArchive),
     isEnabled: filter.isEnabled,
@@ -211,6 +235,7 @@ function mailboxIdOf(form: FilterFormState): number | null {
 
 /**
  * Body di POST/PUT. Con "Nessuna condizione" tipo e valore vanno omessi (null);
+ * il job dr-clerk viaggia solo con l'estrazione degli allegati;
  * la sottocartella viaggia solo se si estraggono gli allegati o si salva il contenuto (vuota = cartella principale).
  */
 export function buildFilterRequest(form: FilterFormState): FilterRequest {
@@ -222,6 +247,7 @@ export function buildFilterRequest(form: FilterFormState): FilterRequest {
     subjectMatchType: hasSubject ? form.subjectMatchType : null,
     subjectValue: hasSubject ? form.subjectValue.trim() : null,
     attachmentSubfolder: usesSubfolder(form) ? form.attachmentSubfolder.trim() || null : null,
+    clerkJob: form.extractAttachments && isClerkJob(form.clerkJob) ? form.clerkJob : null,
     isEnabled: form.isEnabled,
     processes: selectedProcesses(form),
   }

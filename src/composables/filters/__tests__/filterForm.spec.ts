@@ -92,6 +92,7 @@ describe('buildFilterRequest (campi condizionali)', () => {
       subjectMatchType: 'Regex',
       subjectValue: body.subjectValue,
       attachmentSubfolder: body.attachmentSubfolder,
+      clerkJob: null,
       isEnabled: true,
       processes: ['AttachmentExtraction', 'Alert'],
     })
@@ -185,6 +186,7 @@ describe('validateFilterForm (regole D15)', () => {
       subjectMatchType: null,
       subjectValue: null,
       attachmentSubfolder: null,
+      clerkJob: null,
       isEnabled: true,
       processes: ['ContentArchive'],
     })
@@ -288,5 +290,45 @@ describe('readSenderPrefill (?sender=)', () => {
   it('isValidSenderAddress rifiuta più indirizzi e spazi', () => {
     expect(isValidSenderAddress('a@b.it')).toBe(true)
     expect(isValidSenderAddress('a b@c.it')).toBe(false)
+  })
+})
+
+describe('job dr-clerk', () => {
+  it('di default nessun job: viaggia null', () => {
+    expect(emptyFilterForm().clerkJob).toBe('')
+    expect(buildFilterRequest(validForm()).clerkJob).toBeNull()
+  })
+
+  it('con l’estrazione allegati invia il job scelto', () => {
+    expect(buildFilterRequest(validForm({ clerkJob: 'BustePaga' })).clerkJob).toBe('BustePaga')
+  })
+
+  it('con l’estrazione disattivata il job viaggia null anche se scelto prima', () => {
+    const body = buildFilterRequest(
+      validForm({ extractAttachments: false, createAlert: true, clerkJob: 'Cu' }),
+    )
+    expect(body.clerkJob).toBeNull()
+  })
+
+  it('formFromFilter legge il job e null diventa scelta vuota', () => {
+    const base = {
+      id: 1,
+      mailboxId: null,
+      name: 'Fatture',
+      senderAddress: 'fatture@fornitore.it',
+      subjectMatchType: null,
+      subjectValue: null,
+      attachmentSubfolder: 'fatture',
+      isEnabled: true,
+      processes: ['AttachmentExtraction' as const],
+    }
+    expect(formFromFilter({ ...base, clerkJob: 'Fatture' }).clerkJob).toBe('Fatture')
+    expect(formFromFilter({ ...base, clerkJob: null }).clerkJob).toBe('')
+  })
+
+  it('l’errore 400 sul campo clerkJob resta accanto al campo', () => {
+    const { fields, unmatched } = splitServerErrors({ clerkJob: ['Non ammesso.'] })
+    expect(fields.clerkJob).toEqual(['Non ammesso.'])
+    expect(unmatched).toEqual([])
   })
 })

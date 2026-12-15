@@ -36,6 +36,7 @@ function filter(overrides: Partial<FilterDto> = {}): FilterDto {
     subjectMatchType: 'Contains',
     subjectValue: 'fattura',
     attachmentSubfolder: 'fatture',
+    clerkJob: null,
     isEnabled: true,
     processes: ['AttachmentExtraction'],
     ...overrides,
@@ -247,6 +248,8 @@ describe('store filters', () => {
         sizeBytes: 2048,
         sha256: 'abc',
         savedAtUtc: '2026-10-09T10:00:00Z',
+        clerkJob: null,
+        clerkNotifiedAtUtc: null,
       }
       vi.mocked(messages.listAttachments).mockResolvedValue({ kind: 'ok', data: [item] })
       expect(await useFiltersStore().loadAttachments(5)).toEqual({ kind: 'ok', items: [item] })

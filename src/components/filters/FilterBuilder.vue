@@ -4,8 +4,14 @@ import { LayoutList, MessageSquareQuote, Save, SearchCheck, X } from '@lucide/vu
 
 import BaseButton from '@/components/shared/BaseButton.vue'
 import FieldError from '@/components/shared/FieldError.vue'
-import { FILTER_LIMITS, FilterField, type FilterFormState } from '@/composables/filters/filterForm'
 import {
+  ClerkJobTexts,
+  FILTER_LIMITS,
+  FilterField,
+  type FilterFormState,
+} from '@/composables/filters/filterForm'
+import {
+  clerkJobChoiceOptions,
   subjectChoiceOptions,
   subjectValuePlaceholders,
 } from '@/composables/filters/filterPresentation'
@@ -40,6 +46,8 @@ const ids = {
   extract: `${uid}-extract`,
   subfolder: `${uid}-subfolder`,
   subfolderHint: `${uid}-subfolder-hint`,
+  clerkJob: `${uid}-clerk-job`,
+  clerkJobHint: `${uid}-clerk-job-hint`,
   alert: `${uid}-alert`,
   archive: `${uid}-archive`,
   enabled: `${uid}-enabled`,
@@ -331,6 +339,35 @@ const controlClass =
             <FieldError
               :id="`${ids.subfolder}-error`"
               :messages="messagesOf(FilterField.attachmentSubfolder)"
+            />
+          </div>
+          <div v-if="form.extractAttachments" class="control">
+            <label :for="ids.clerkJob" class="block text-sm font-semibold">
+              {{ ClerkJobTexts.label }}
+            </label>
+            <select
+              :id="ids.clerkJob"
+              v-model="form.clerkJob"
+              :class="controlClass"
+              :aria-invalid="invalid(FilterField.clerkJob)"
+              :aria-describedby="
+                describedBy(FilterField.clerkJob, `${ids.clerkJob}-error`, ids.clerkJobHint)
+              "
+            >
+              <option
+                v-for="option in clerkJobChoiceOptions"
+                :key="option.value"
+                :value="option.value"
+              >
+                {{ option.label }}
+              </option>
+            </select>
+            <p :id="ids.clerkJobHint" class="mt-1 text-sm text-ink-muted">
+              {{ ClerkJobTexts.hint }}
+            </p>
+            <FieldError
+              :id="`${ids.clerkJob}-error`"
+              :messages="messagesOf(FilterField.clerkJob)"
             />
           </div>
           <FieldError

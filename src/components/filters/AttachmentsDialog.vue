@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import BaseDialog from '@/components/shared/BaseDialog.vue'
 import InlineNotice from '@/components/shared/InlineNotice.vue'
 import ProgressMeter from '@/components/shared/ProgressMeter.vue'
@@ -8,16 +9,22 @@ import {
 } from '@/composables/filters/useMessageAttachments'
 import type { MessageSummaryDto } from '@/services/filtersService'
 import type { AttachmentDto } from '@/services/messagesService'
+import { clerkAttachmentStatus } from '@/composables/filters/filterPresentation'
 import { formatDateTime } from '@/utils/formatDate'
 import { formatCount } from '@/utils/formatNumber'
 
-defineProps<{
+const props = defineProps<{
   message: MessageSummaryDto | null
   state: AttachmentsState
   items: AttachmentDto[]
 }>()
 
 const open = defineModel<boolean>('open', { required: true })
+
+// Stato della richiesta a dr-clerk per allegato: calcolato una volta, non a ogni lettura nel template
+const clerkStatuses = computed(
+  () => new Map(props.items.map((item) => [item.id, clerkAttachmentStatus(item, formatDateTime)])),
+)
 
 const KILOBYTE = 1024
 
@@ -47,6 +54,9 @@ function formatSize(bytes: number | string): string {
         <p class="text-sm text-ink-muted tabular">
           {{ formatSize(item.sizeBytes) }} ·
           <time :datetime="item.savedAtUtc">{{ formatDateTime(item.savedAtUtc) }}</time>
+        </p>
+        <p v-if="clerkStatuses.get(item.id)" class="text-sm text-ink-muted tabular">
+          {{ clerkStatuses.get(item.id) }}
         </p>
       </li>
     </ul>
