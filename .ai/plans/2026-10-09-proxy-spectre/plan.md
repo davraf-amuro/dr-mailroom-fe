@@ -1,6 +1,6 @@
 # Piano: dr-mailroom-fe dietro nginx-proxy (mailroom.spectre.local)
 Data: 2026-10-09
-Stato: IN CORSO
+Stato: COMPLETATO — 2026-12-15, voce hosts verificata presente
 
 ## Obiettivo
 Raggiungere il frontend su `http://mailroom.spectre.local/`, come `condominio.spectre.local`: voce in `hosts`, blocco `server` nel proxy, container nella rete esterna `spectre-net`.
@@ -12,7 +12,7 @@ Il CORS dell'API ammette una sola origine (`Mailroom__Frontend__BaseUrl`): passa
 ## Scope
 ### File da modificare
 - [x] `C:\docker\nginx-proxy\conf.d\spectre.conf` — nuovo blocco `server_name mailroom.spectre.local` → `http://dr-mailroom-fe:80`, stesse intestazioni dei blocchi esistenti
-- [ ] `C:\Windows\System32\drivers\etc\hosts` — `127.0.0.1  mailroom.spectre.local` (se serve l'amministratore, lo aggiunge l'utente)
+- [x] `C:\Windows\System32\drivers\etc\hosts` — `127.0.0.1  mailroom.spectre.local` (se serve l'amministratore, lo aggiunge l'utente)
 - [x] `dr-mailroom-fe/docker-compose.yml` — rete esterna `spectre-net`, via `ports: 5173:80`
 - [x] `dr-mailroom-fe/README.md` — sezione Docker: URL `http://mailroom.spectre.local`, prerequisiti proxy e hosts
 - [x] `dr-mailroom/.env` (non committato) — `Mailroom__Frontend__BaseUrl=http://mailroom.spectre.local` (CORS + ritorno dopo il collegamento della casella)
