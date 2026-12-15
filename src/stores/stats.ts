@@ -43,6 +43,9 @@ export function defaultMailboxId(mailboxes: MailboxSummaryDto[]): string {
   return chosen === undefined ? '' : String(chosen.id)
 }
 
+/** Ordine iniziale della tabella (decrescente): in cima chi ha scritto per ultimo. La classifica non lo usa. */
+const DEFAULT_TABLE_SORT: SenderOverviewSortBy = SenderOverviewSortByValue.LastReceivedAt
+
 export const useStatsStore = defineStore('stats', () => {
   const mailboxes = ref<MailboxSummaryDto[]>([])
   const mailboxId = ref('')
@@ -50,7 +53,7 @@ export const useStatsStore = defineStore('stats', () => {
   /** "" = tutti gli anni. */
   const year = ref('')
   const search = ref('')
-  const sortBy = ref<SenderOverviewSortBy>(SenderOverviewSortByValue.MailCount)
+  const sortBy = ref<SenderOverviewSortBy>(DEFAULT_TABLE_SORT)
   const sortDir = ref<SortDirection>(SortDirectionValue.Desc)
   const page = ref(1)
 
@@ -154,7 +157,7 @@ export const useStatsStore = defineStore('stats', () => {
     mailboxId.value = id
     year.value = ''
     search.value = ''
-    sortBy.value = SenderOverviewSortByValue.MailCount
+    sortBy.value = DEFAULT_TABLE_SORT
     sortDir.value = SortDirectionValue.Desc
     page.value = 1
     await Promise.all([loadYears(), loadOverview(), loadTop()])
